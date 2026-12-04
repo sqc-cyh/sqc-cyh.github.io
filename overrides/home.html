@@ -6,12 +6,14 @@
     <meta name="google-site-verification" content="aRQ99cP_tEGqXSc1a0A-wFHPUuOwJVag2pZ5BN5BIeI">
     <meta name="description" content="{{ page.meta.name }} – Academic Homepage">
     <title>{{ page.meta.name }}</title>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJVWJM1RCB"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5WW0BY3YBH"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){ dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', 'G-DJVWJM1RCB');
+        if (window.location.hostname === 'sh17c.top') {
+            gtag('config', 'G-5WW0BY3YBH');
+        }
     </script>
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -662,7 +664,7 @@
         &nbsp;&middot;&nbsp;
         <a href="mailto:{{ page.meta.email }}">{{ page.meta.email }}</a>
     </p>
-    <div class="visitor-stats" aria-label="Homepage page view statistics">
+    <div class="visitor-stats" aria-label="Homepage page view statistics" title="Recorded page views since December 4, 2026. Updated hourly; reporting may be delayed.">
         <span><i class="fas fa-calendar-day" aria-hidden="true"></i> Today <strong id="today-visits">—</strong></span>
         <span><i class="fas fa-chart-line" aria-hidden="true"></i> Total <strong id="total-visits">—</strong></span>
     </div>
@@ -675,47 +677,8 @@
         startVideo();
     });
 
-    (() => {
-        const api = 'https://page-views-api.ratneshc.com/api/v1';
-        const site = window.location.hostname;
-        const formatter = new Intl.DateTimeFormat('en-CA', {
-            timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
-        });
-        const dateParts = Object.fromEntries(
-            formatter.formatToParts(new Date()).map(({ type, value }) => [type, value])
-        );
-        const todayPath = '/__visitor-stats__/' + [dateParts.year, dateParts.month, dateParts.day].join('-');
-
-        async function trackAndGetViews(path) {
-            const query = 'site=' + encodeURIComponent(site) + '&path=' + encodeURIComponent(path);
-            const tracked = await fetch(api + '/track?' + query, { keepalive: true });
-            if (!tracked.ok) throw new Error('Visitor tracking request failed');
-            const response = await fetch(api + '/views?' + query, { cache: 'no-store' });
-            if (!response.ok) throw new Error('Visitor statistics request failed');
-            const payload = await response.json();
-            return Number(payload.views);
-        }
-
-        async function updateCounter() {
-            try {
-                const [today, total] = await Promise.all([
-                    trackAndGetViews(todayPath),
-                    trackAndGetViews('/')
-                ]);
-                if (Number.isFinite(today)) {
-                    document.getElementById('today-visits').textContent = today.toLocaleString('en-US');
-                }
-                if (Number.isFinite(total)) {
-                    document.getElementById('total-visits').textContent = total.toLocaleString('en-US');
-                }
-            } catch (error) {
-                // Keep the fallback dash if the real-time statistics service is unavailable.
-            }
-        }
-
-        updateCounter();
-    })();
 </script>
+<script src="javascripts/visitor-stats.js" defer></script>
 
 </body>
 </html>

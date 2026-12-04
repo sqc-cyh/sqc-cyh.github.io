@@ -6,13 +6,14 @@ import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from google.analytics.data_v1beta import BetaAnalyticsDataClient
 from google.analytics.data_v1beta.types import DateRange, Metric, RunReportRequest
 from google.oauth2 import service_account
 
 
-def page_views(client: BetaAnalyticsDataClient, property_name: str, start_date: str) -> int:
+def page_views(client: BetaAnalyticsDataClient, property_name: str, start_date: str):
     response = client.run_report(
         RunReportRequest(
             property=property_name,
@@ -20,9 +21,8 @@ def page_views(client: BetaAnalyticsDataClient, property_name: str, start_date: 
             metrics=[Metric(name="screenPageViews")],
         )
     )
-    if not response.rows:
-        return 0
-    return int(response.rows[0].metric_values[0].value)
+    count = int(response.rows[0].metric_values[0].value) if response.rows else 0
+    return count, response.metadata.time_zone
 
 
 def main() -> None:
@@ -40,9 +40,14 @@ def main() -> None:
     )
     client = BetaAnalyticsDataClient(credentials=credentials)
     property_name = f"properties/{property_id}"
+    queried_at = datetime.now(timezone.utc)
+    today, time_zone = page_views(client, property_name, "today")
+    total, _ = page_views(client, property_name, "2015-08-14")
     stats = {
-        "today": page_views(client, property_name, "today"),
-        "total": page_views(client, property_name, "2015-08-14"),
+        "today": today,
+        "total": total,
+        "date": queried_at.astimezone(ZoneInfo(time_zone)).date().isoformat(),
+        "timeZone": time_zone,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
     }
 
