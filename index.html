@@ -345,19 +345,18 @@
 
         /* News */
         #news, #publications { scroll-margin-top: 80px; }
-        .news-list { list-style: none; display: grid; gap: 0.9rem; }
+        .news-list { list-style: none; }
         .news-item {
             display: grid;
-            grid-template-columns: 3.5rem minmax(0, 1fr);
-            gap: 1rem;
+            grid-template-columns: 5.5rem minmax(0, 1fr);
+            gap: 0.5rem;
             align-items: baseline;
             font-size: 0.92rem;
-            line-height: 1.75;
+            line-height: 1.85;
         }
-        .news-date { color: var(--text-muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+        .news-date { color: var(--text-sub); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .news-text { color: #333; }
-        .news-text strong { font-weight: 600; }
-        .news-highlight { color: #9a5b14; }
+        .news-text a { color: var(--accent-dark); }
         .publication-distinction {
             display: inline-block;
             margin-left: 0.5rem;
@@ -418,7 +417,9 @@
             .navbar-links li:not(.nav-notes) { display: none; }
         }
         @media (max-width: 640px) {
-            .news-item { grid-template-columns: 2.7rem minmax(0, 1fr); gap: 0.6rem; }
+            .news-item { grid-template-columns: 4.6rem minmax(0, 1fr); line-height: 1.6; }
+            .news-item + .news-item { margin-top: 0.45rem; }
+            .news-date { font-size: 0.84rem; }
             .about-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
             .profile-img { width: 150px; height: 150px; margin: 0 auto; }
             .profile-pos { justify-content: center; }
@@ -504,13 +505,28 @@
         <ul class="news-list">
             
             <li class="news-item">
-                <time class="news-date" datetime="2026">2026</time>
-                <div class="news-text"><a href="https://robbyant-research.github.io/PosePlaner/" target="_blank" rel="noopener"><strong>PosePlaner</strong></a> has been accepted to <strong>NeurIPS 2026</strong>.</div>
+                <time class="news-date" datetime="2026-11">2026. 11:</time>
+                <div class="news-text">We released the base model and <a href="https://github.com/Robbyant/lingbot-map-v2" target="_blank" rel="noopener">inference code</a> for <a href="https://technology.robbyant.com/lingbot-map-v2" target="_blank" rel="noopener">LingBot-Map 2.0</a>.</div>
             </li>
             
             <li class="news-item">
-                <time class="news-date" datetime="2026">2026</time>
-                <div class="news-text">Two papers, <a href="https://technology.robbyant.com/lingbot-map" target="_blank" rel="noopener">LingBot-Map</a> (<strong class="news-highlight">Best Paper Candidate</strong>) and <a href="https://zju3dv.github.io/MeGAS/" target="_blank" rel="noopener">MeGAS</a>, have been accepted to <strong>ECCV 2026</strong>.</div>
+                <time class="news-date" datetime="2026-09">2026. 09:</time>
+                <div class="news-text"><a href="https://robbyant-research.github.io/PosePlaner/" target="_blank" rel="noopener">PosePlaner</a> was accepted to NeurIPS 2026.</div>
+            </li>
+            
+            <li class="news-item">
+                <time class="news-date" datetime="2026-09">2026. 09:</time>
+                <div class="news-text">I started my Ph.D. at HKUST under the supervision of <a href="https://justimyhxu.github.io/" target="_blank" rel="noopener">Prof. Yinghao Xu</a>.</div>
+            </li>
+            
+            <li class="news-item">
+                <time class="news-date" datetime="2026-06">2026. 06:</time>
+                <div class="news-text">I graduated from Zhejiang University and was named an Outstanding Graduate of Zhejiang Province.</div>
+            </li>
+            
+            <li class="news-item">
+                <time class="news-date" datetime="2026-06">2026. 06:</time>
+                <div class="news-text"><a href="https://technology.robbyant.com/lingbot-map" target="_blank" rel="noopener">LingBot-Map</a> (Best Paper Candidate) and <a href="https://zju3dv.github.io/MeGAS/" target="_blank" rel="noopener">MeGAS</a> were accepted to ECCV 2026.</div>
             </li>
             
         </ul>
@@ -813,6 +829,11 @@
     <section class="section" id="honors">
         <h2 class="section-title">Honors &amp; Awards</h2>
         <ul class="honor-list">
+            
+            <li class="honor-item">
+                <span class="honor-title">Outstanding Graduate of Zhejiang Province</span>
+                <span class="honor-year">2026</span>
+            </li>
             
             <li class="honor-item">
                 <span class="honor-title">Top 10 Students in Computer Science Department, Zhejiang University</span>
