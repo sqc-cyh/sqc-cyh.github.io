@@ -20,10 +20,16 @@ bio:
 
 # ── 新闻动态（最新消息在前）──────────────────
 news:
-  - date: "2026"
-    text: '<a href="https://robbyant-research.github.io/PosePlaner/" target="_blank" rel="noopener"><strong>PosePlaner</strong></a> has been accepted to <strong>NeurIPS 2026</strong>.'
-  - date: "2026"
-    text: 'Two papers, <a href="https://technology.robbyant.com/lingbot-map" target="_blank" rel="noopener">LingBot-Map</a> (<strong class="news-highlight">Best Paper Candidate</strong>) and <a href="https://zju3dv.github.io/MeGAS/" target="_blank" rel="noopener">MeGAS</a>, have been accepted to <strong>ECCV 2026</strong>.'
+  - date: "2026-11"
+    text: 'We released the base model and <a href="https://github.com/Robbyant/lingbot-map-v2" target="_blank" rel="noopener">inference code</a> for <a href="https://technology.robbyant.com/lingbot-map-v2" target="_blank" rel="noopener">LingBot-Map 2.0</a>.'
+  - date: "2026-09"
+    text: '<a href="https://robbyant-research.github.io/PosePlaner/" target="_blank" rel="noopener">PosePlaner</a> was accepted to NeurIPS 2026.'
+  - date: "2026-09"
+    text: 'I started my Ph.D. at HKUST under the supervision of <a href="https://justimyhxu.github.io/" target="_blank" rel="noopener">Prof. Yinghao Xu</a>.'
+  - date: "2026-06"
+    text: 'I graduated from Zhejiang University and was named an Outstanding Graduate of Zhejiang Province.'
+  - date: "2026-06"
+    text: '<a href="https://technology.robbyant.com/lingbot-map" target="_blank" rel="noopener">LingBot-Map</a> (Best Paper Candidate) and <a href="https://zju3dv.github.io/MeGAS/" target="_blank" rel="noopener">MeGAS</a> were accepted to ECCV 2026.'
 
 # ── 论文成果（顺序即展示顺序）─────────────────
 publications:
@@ -112,6 +118,8 @@ experience:
 
 # ── 荣誉奖项 ──────────────────────────────────
 honors:
+  - title: Outstanding Graduate of Zhejiang Province
+    year: "2026"
   - title: Top 10 Students in Computer Science Department, Zhejiang University
     year: "2025"
   - title: National Scholarship

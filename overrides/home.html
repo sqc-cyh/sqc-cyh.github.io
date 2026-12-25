@@ -345,19 +345,18 @@
 
         /* News */
         #news, #publications { scroll-margin-top: 80px; }
-        .news-list { list-style: none; display: grid; gap: 0.9rem; }
+        .news-list { list-style: none; }
         .news-item {
             display: grid;
-            grid-template-columns: 3.5rem minmax(0, 1fr);
-            gap: 1rem;
+            grid-template-columns: 5.5rem minmax(0, 1fr);
+            gap: 0.5rem;
             align-items: baseline;
             font-size: 0.92rem;
-            line-height: 1.75;
+            line-height: 1.85;
         }
-        .news-date { color: var(--text-muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+        .news-date { color: var(--text-sub); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .news-text { color: #333; }
-        .news-text strong { font-weight: 600; }
-        .news-highlight { color: #9a5b14; }
+        .news-text a { color: var(--accent-dark); }
         .publication-distinction {
             display: inline-block;
             margin-left: 0.5rem;
@@ -418,7 +417,9 @@
             .navbar-links li:not(.nav-notes) { display: none; }
         }
         @media (max-width: 640px) {
-            .news-item { grid-template-columns: 2.7rem minmax(0, 1fr); gap: 0.6rem; }
+            .news-item { grid-template-columns: 4.6rem minmax(0, 1fr); line-height: 1.6; }
+            .news-item + .news-item { margin-top: 0.45rem; }
+            .news-date { font-size: 0.84rem; }
             .about-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
             .profile-img { width: 150px; height: 150px; margin: 0 auto; }
             .profile-pos { justify-content: center; }
@@ -502,7 +503,7 @@
         <ul class="news-list">
             {% for item in page.meta.news %}
             <li class="news-item">
-                <time class="news-date" datetime="{{ item.date }}">{{ item.date }}</time>
+                <time class="news-date" datetime="{{ item.date }}">{{ item.date | replace('-', '. ') }}:</time>
                 <div class="news-text">{{ item.text | safe }}</div>
             </li>
             {% endfor %}
