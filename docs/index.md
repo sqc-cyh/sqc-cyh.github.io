@@ -44,6 +44,7 @@ publications:
     paper_url: https://arxiv.org/abs/2611.36099
     website_url: https://technology.robbyant.com/lingbot-map-v2
     code_url: https://github.com/Robbyant/lingbot-map-v2
+    stars: 838
 
   - title: "Map2SLAM: From Streaming Map Prediction to Real-Time SLAM"
     venue: "arXiv preprint arXiv:2611.11169"
@@ -54,6 +55,8 @@ publications:
     image_alt: Map2SLAM reconstruction and camera trajectory on KITTI sequence 00
     paper_url: https://arxiv.org/abs/2611.11169
     website_url: https://robbyant-research.github.io/Map2SLAM/
+    code_url: https://github.com/robbyant-research/Map2SLAM
+    stars: 76
     video_url: videos/map2slam-kitti.mp4
 
   - title: "PosePlaner: Denoising Any Feed-Forward Pose Predictor from Pairwise Planar Geometry"
@@ -65,6 +68,8 @@ publications:
     image_style: figure
     paper_url: https://arxiv.org/abs/2610.34845
     website_url: https://robbyant-research.github.io/PosePlaner/
+    code_url: https://github.com/robbyant-research/PosePlaner
+    stars: 6
 
   - title: "LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction"
     venue: "ECCV 2026"
@@ -77,6 +82,7 @@ publications:
     paper_url: https://arxiv.org/abs/2604.14141
     website_url: https://technology.robbyant.com/lingbot-map
     code_url: https://github.com/Robbyant/lingbot-map
+    stars: 19731
     video_url: https://gw.alipayobjects.com/v/huamei_vaouhm/afts/video/rhbsRJeVl1UAAAAAhIAAAAgAfoeUAQBr
 
   - title: "MeGAS: Thermomechanical Dynamic Gaussian Splatting for Thermophysical Scene Editing"
@@ -89,6 +95,7 @@ publications:
     paper_url: https://arxiv.org/abs/2606.23455
     website_url: https://zju3dv.github.io/MeGAS/
     code_url: https://github.com/zju3dv/MeGAS
+    stars: 22
     video_url: https://zju3dv.github.io/MeGAS/sources/videos/teaser.mp4
 
   - title: "Advancing Open-source World Models"
@@ -103,6 +110,7 @@ publications:
     paper_url: https://arxiv.org/abs/2601.20540
     website_url: https://technology.robbyant.com/lingbot-world
     code_url: https://github.com/Robbyant/lingbot-world
+    stars: 4618
     video_url: https://gw.alipayobjects.com/v/huamei_u94ywh/afts/video/8BJMTq46GEMAAAAAggAAAAgAfoeUAQBr
 
 # ── 经历（顺序即展示顺序）────────────────────

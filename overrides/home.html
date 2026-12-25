@@ -342,6 +342,15 @@
             color: var(--accent);
             text-decoration: none;
         }
+        .code-stars:not([hidden]) {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            padding-left: 0.38rem;
+            border-left: 1px solid var(--border);
+            font-variant-numeric: tabular-nums;
+        }
+        .code-stars i { color: #c38b20; font-size: 0.68rem; }
 
         /* News */
         #news, #publications { scroll-margin-top: 80px; }
@@ -429,6 +438,10 @@
             .page { padding: 0 1.2rem 4rem; }
             .navbar-inner { padding: 0 1.2rem; }
             .navbar-links li:not(.nav-notes) { display: none; }
+        }
+        @media (max-width: 400px) {
+            .publication-links { gap: 0.3rem; }
+            .publication-link { padding-inline: 5px; gap: 0.23rem; }
         }
     </style>
 </head>
@@ -550,6 +563,12 @@
                         {% if item.code_url %}
                         <a class="publication-link" href="{{ item.code_url }}" target="_blank" rel="noopener">
                             <i class="fab fa-github"></i> Code
+                            {% if item.code_url.startswith('https://github.com/') %}
+                            <span class="code-stars" role="img" aria-label="{{ item.stars }} GitHub stars" title="GitHub stars"{% if item.stars is not defined %} hidden{% endif %}>
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                                <span>{{ "{:,}".format(item.stars) if item.stars is defined else "" }}</span>
+                            </span>
+                            {% endif %}
                         </a>
                         {% endif %}
                         {% if item.demo_url %}
@@ -660,6 +679,32 @@
         const startVideo = () => video.play().catch(() => {});
         video.addEventListener('canplay', startVideo, { once: true });
         startVideo();
+    });
+
+    // Render the saved count immediately and refresh it at most once every six hours per browser.
+    document.querySelectorAll('.code-stars').forEach(async (badge) => {
+        const path = badge.closest('a').pathname;
+        const key = 'github-stars:' + path;
+        const show = (count) => {
+            badge.querySelector('span').textContent = count.toLocaleString('en-US');
+            badge.setAttribute('aria-label', count + ' GitHub stars');
+            badge.hidden = false;
+        };
+        try {
+            const cached = JSON.parse(localStorage.getItem(key));
+            if (Number.isSafeInteger(cached?.count)) {
+                show(cached.count);
+                if (Date.now() - cached.time < 6 * 60 * 60 * 1000) return;
+            }
+        } catch { /* Storage may be disabled. */ }
+        try {
+            const response = await fetch('https://api.github.com/repos' + path);
+            if (!response.ok) return;
+            const { stargazers_count: count } = await response.json();
+            if (!Number.isSafeInteger(count) || count < 0) return;
+            show(count);
+            localStorage.setItem(key, JSON.stringify({ count, time: Date.now() }));
+        } catch { /* Keep the last available count when offline or rate limited. */ }
     });
 
 </script>
